@@ -7,6 +7,8 @@ app.use(express.json());
 
 app.get("/api/health", (req, res) => res.json({ status: "ok" }));
 app.use("/api/auth", require("./routes/auth"));
+app.use("/api/projects", require("./routes/projects"));
+app.use("/api/projects/:projectId/bugs", require("./routes/bugs"));
 
 app.use((err, req, res, next) => {
   console.error(err);
