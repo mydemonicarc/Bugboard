@@ -74,4 +74,15 @@ router.post("/:bugId/comments", findBug, async (req, res) => {
   res.status(201).json(await Comment.create({ bug: req.bug._id, author: req.userId, text }));
 });
 
+// only the comment's writer or the project head can delete it
+router.delete("/:bugId/comments/:commentId", findBug, async (req, res) => {
+  const comment = await Comment.findOne({ _id: req.params.commentId, bug: req.bug._id });
+  if (!comment) return res.status(404).json({ message: "Comment not found" });
+  if (!comment.author.equals(req.userId) && !req.project.owner.equals(req.userId)) {
+    return res.status(403).json({ message: "You can't delete this comment" });
+  }
+  await comment.deleteOne();
+  res.status(204).end();
+});
+
 module.exports = router;

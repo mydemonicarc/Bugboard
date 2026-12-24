@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
 import { api } from "./api";
+import Modal from "./Modal";
 
-export default function BugDetails({ bug, path, memberOptions, priorityOptions, run, error, onClose }) {
+export default function BugDetails({ bug, path, memberOptions, priorityOptions, run, error, headId, onClose }) {
+  const part = localStorage.getItem("token").split(".")[1];
+  const me = JSON.parse(atob(part.replace(/-/g, "+").replace(/_/g, "/"))).id;
   const [comments, setComments] = useState([]);
 
   useEffect(() => {
@@ -27,6 +30,13 @@ export default function BugDetails({ bug, path, memberOptions, priorityOptions, 
     });
   }
 
+  function removeComment(id) {
+    run(async () => {
+      await api(`${path}/comments/${id}`, "DELETE");
+      setComments(await api(`${path}/comments`));
+    });
+  }
+
   function remove() {
     run(async () => {
       await api(path, "DELETE");
@@ -35,36 +45,32 @@ export default function BugDetails({ bug, path, memberOptions, priorityOptions, 
   }
 
   return (
-    <div className="overlay">
-      <div className="details">
-        <header>
-          <h2>Bug details</h2>
-          <button className="link" onClick={onClose}>✕ Close</button>
-        </header>
-        {error && <p className="error">{error}</p>}
+    <Modal title="Bug details" error={error} onClose={onClose}>
+      <form onSubmit={save}>
+        <input name="title" aria-label="Title" defaultValue={bug.title} required />
+        <textarea name="description" aria-label="Description" rows={3} placeholder="Description" defaultValue={bug.description} />
+        <select name="priority" aria-label="Priority" defaultValue={bug.priority}>{priorityOptions}</select>
+        <select name="assignee" aria-label="Assignee" defaultValue={bug.assignee?._id || ""}>
+          <option value="">Unassigned</option>{memberOptions}
+        </select>
+        <button>Save changes</button>
+      </form>
 
-        <form onSubmit={save}>
-          <label>Title<input name="title" defaultValue={bug.title} required /></label>
-          <label>Description<textarea name="description" rows={3} defaultValue={bug.description} /></label>
-          <label>Priority<select name="priority" defaultValue={bug.priority}>{priorityOptions}</select></label>
-          <label>Assignee
-            <select name="assignee" defaultValue={bug.assignee?._id || ""}>
-              <option value="">Unassigned</option>{memberOptions}
-            </select>
-          </label>
-          <button>Save changes</button>
-        </form>
-
-        <h3>Comments</h3>
-        {comments.length === 0 && <p>No comments yet.</p>}
-        {comments.map((c) => <p key={c._id}><b>{c.author?.name}:</b> {c.text}</p>)}
-        <form onSubmit={addComment}>
-          <input name="text" placeholder="Write a comment" required />
-          <button>Add comment</button>
-        </form>
-
-        <button className="danger" onClick={remove}>Delete bug</button>
-      </div>
-    </div>
+      <h3>Comments</h3>
+      {comments.length === 0 && <p>No comments yet.</p>}
+      {comments.map((c) => (
+        <div className="a-bar" key={c._id}>
+          <span><b>{c.author?.name}:</b> {c.text}</span>
+          {(c.author?._id === me || headId === me) && (
+            <button className="a-ghost" onClick={() => removeComment(c._id)}>Delete</button>
+          )}
+        </div>
+      ))}
+      <form onSubmit={addComment}>
+        <input name="text" placeholder="Write a comment" required />
+        <button>Add comment</button>
+      </form>
+      <button className="a-danger" onClick={remove}>Delete bug</button>
+    </Modal>
   );
 }
