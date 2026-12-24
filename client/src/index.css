@@ -1,0 +1,24 @@
+body { font-family: system-ui, sans-serif; background: #f4f5f7; color: #1f2937; margin: 0; }
+.card { max-width: 360px; margin: 60px auto; padding: 24px; background: white; border-radius: 10px; }
+form { display: flex; flex-direction: column; gap: 10px; }
+input, select, textarea, button { padding: 10px; font: inherit; border: 1px solid #d1d5db; border-radius: 6px; }
+button { background: #4f46e5; color: white; border: none; cursor: pointer; }
+.link { background: none; color: #4f46e5; }
+.error { color: #dc2626; }
+.page { max-width: 900px; margin: 0 auto; padding: 20px; }
+header { display: flex; justify-content: space-between; align-items: center; }
+.row { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.board { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+section { background: #e5e7eb; padding: 10px; border-radius: 8px; }
+.bug, .details { background: white; padding: 12px; border-radius: 8px; margin-bottom: 8px; cursor: pointer; }
+.details { cursor: default; margin-top: 16px; }
+.page { max-width: 1000px; }
+.row { background: white; padding: 12px; border-radius: 8px; align-items: center; }
+.row input { flex: 1; min-width: 180px; }
+.board { align-items: start; }
+.board .bug { display: flex; flex-direction: column; gap: 8px; cursor: default; }
+.bug p { margin: 0; color: #6b7280; }
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; padding: 16px; }
+.details { width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto; margin: 0; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.danger { background: #dc2626; margin-top: 16px; }

@@ -12,7 +12,8 @@ app.use("/api/projects/:projectId/bugs", require("./routes/bugs"));
 
 app.use((err, req, res, next) => {
   console.error(err);
-  const status = err.status || 500;
+  if (["ValidationError", "CastError"].includes(err.name)) err.status = 400;
+const status = err.status || 500;
   res.status(status).json({ message: status === 500 ? "Something went wrong" : err.message });
 });
 
