@@ -3,6 +3,7 @@ import { api } from "./api";
 import Board from "./Board";
 import Modal from "./Modal";
 import "./theme.css";
+import "./projects.css";
 
 // reads the logged-in user's id from the token
 function myId() {
@@ -22,7 +23,6 @@ export default function Projects({ onLogout }) {
 
   const project = projects.find((p) => p._id === selectedId);
   const headOf = (p) => p.members.find((m) => m._id === p.owner);
-  const myName = projects.flatMap((p) => p.members).find((m) => m._id === me)?.name;
 
   function show(name) {
     setError("");
@@ -88,6 +88,9 @@ export default function Projects({ onLogout }) {
                   <h2>{p.name}</h2>
                   <span>Head: {headOf(p)?.name}</span>
                   <span>{p.members.length} member{p.members.length > 1 && "s"}</span>
+                  <span className="p-faces">
+                    {p.members.map((m) => <i key={m._id} title={m.name}>{m.name[0]}</i>)}
+                  </span>
                 </button>
               ))}
             </div>
