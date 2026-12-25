@@ -89,7 +89,7 @@ Open `http://localhost:5173`.
 
 ## Demo
 
-[Watch the demo video](https://drive.google.com/file/d/1Ej-mlMgLxSNozPq4_plFQHEz85WL5z9k/view?usp=sharing)
+[Watch the demo video](https://drive.google.com/file/d/1VyiC--kHG4YJ1yG_mnxODVnRNDS3O6HT/view?usp=sharing)
 
 ## Screenshots
 
