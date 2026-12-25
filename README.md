@@ -87,6 +87,10 @@ npm run dev
 
 Open `http://localhost:5173`.
 
+## Demo
+
+[Watch the demo video](https://drive.google.com/file/d/1Ej-mlMgLxSNozPq4_plFQHEz85WL5z9k/view?usp=sharing)
+
 ## Screenshots
 
 ![Landing page](docs/screenshots/landing.png)
